@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Hidden iframe smoke</title>
+<style>
+  body { font-family: sans-serif; margin: 20px; }
+  #hero { background: #0a7; color: #fff; padding: 20px; font-size: 28px; }
+  #pulse { width: 120px; height: 40px; background: #e33; animation: pulse 1s infinite alternate; }
+  @keyframes pulse { from { width: 120px; } to { width: 400px; } }
+  .spacer { height: 1400px; background: linear-gradient(#eee, #99c); }
+  .box { border: 3px solid #333; padding: 10px; margin: 10px 0; }
+</style>
+</head>
+<body>
+  <div id="hero">HERO-MARKER: page content is present</div>
+  <div id="pulse"></div>
+  <div class="box">
+    <p>(a) display:none cross-origin iframe follows (not visible by design):</p>
+    <iframe src="https://example.com/" style="display:none" width="400" height="200" title="hidden"></iframe>
+  </div>
+  <div class="box">
+    <details>
+      <summary>(b) Closed accordion with YouTube embed (closed by design)</summary>
+      <iframe width="420" height="236" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="yt"></iframe>
+    </details>
+  </div>
+  <div class="spacer">SPACER (below-the-fold iframe follows)</div>
+  <div class="box">
+    <p>(c) below-the-fold cross-origin iframe (example.com):</p>
+    <iframe src="https://example.com/" width="600" height="250" title="below"></iframe>
+  </div>
+  <div id="footer" style="background:#333;color:#fff;padding:20px">FOOTER-MARKER: end of page</div>
+</body>
+</html>
