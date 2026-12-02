@@ -1,20 +1,14 @@
 services:
     apache:
         image: tugboatqa/httpd
-        aliases: test
+        default: true
         http: true
         https: false
+        expose: 80
         commands:
             init:
-                - echo "********** INIT **********"
-                - apt-get update
-                - apt-get install bsd-mailx
-                - rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
                 - ln -snf "${TUGBOAT_ROOT}" "${DOCROOT}"
-            update:
-                - echo "********** UPDATE **********"
-            build:
-                - echo "********** BUILD **********"
-                - cat .tugboat/tugboat.txt | mail -s "[1] Tugboat Preview ${TUGBOAT_PREVIEW_ID}" tugboat@example.com
-                - cat .tugboat/tugboat.txt | mail -s "[2] Tugboat Preview ${TUGBOAT_PREVIEW_ID}" tugboat@example.com
-                - cat .tugboat/tugboat.txt
+        urls:
+            - /iframe-screenshot/index.html
+            - /iframe-screenshot/control.html
+            - /iframe-screenshot/below.html
